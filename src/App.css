@@ -72,3 +72,6 @@ body {
   min-height: 1.5rem;
   margin: 0.75rem 0 0;
 }
+
+.concierto { margin-bottom: 1rem; }
+.cartel input, .cartel button { margin: .25rem; }
