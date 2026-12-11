@@ -19,3 +19,9 @@ Abre la URL que indica Vite para comprobar la tarjeta. La construcción genera `
 `index.html` contiene el elemento `#root` y carga `src/main.jsx` como módulo. `main.jsx` importa `App` y monta React en esa raíz. `App` importa el CSS, muestra `Cabecera` y pasa el objeto del concierto a `ConciertoCard`. La tarjeta lee la prop y vincula el botón con su manejador.
 
 Consulta [EVIDENCIAS-RA1.md](EVIDENCIAS-RA1.md) para las comprobaciones y la explicación del código cliente.
+
+## RA2
+
+El cartel permite filtrar por artista y género, ordenar por inicio y añadir o quitar conciertos de una agenda. `agenda.js` contiene las cinco funciones de horarios y validación. Los datos son ficticios.
+
+Consulta [EVIDENCIAS-RA2.md](EVIDENCIAS-RA2.md) para los conceptos y las pruebas manuales.

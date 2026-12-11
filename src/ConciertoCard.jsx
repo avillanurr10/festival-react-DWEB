@@ -1,47 +1,86 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { hora, duracion } from './utils/agenda.js'
 
-export default function ConciertoCard({ concierto }) {
-  const { artista, genero, horario } = concierto
+export default function ConciertoCard({ concierto, alAgregar }) {
+  const { artista, genero, inicio, fin } = concierto
+  const tarjetaRef = useRef(null)
   const [mensaje, setMensaje] = useState('')
   const [clics, setClics] = useState(0)
+  const [mostrarDetalles, setMostrarDetalles] = useState(true)
+  const [destacada, setDestacada] = useState(false)
+
+  function contarClics(event) {
+    setClics(clics + 1)
+
+    // event.currentTarget es el botón que tiene asociado este manejador.
+    console.log('event.currentTarget:', event.currentTarget)
+    console.log('ref.current:', tarjetaRef.current)
+  }
+
+  function inspeccionarDOM(event) {
+    console.log('Botón pulsado (event.currentTarget):', event.currentTarget)
+    console.log('Tarjeta (ref.current):', tarjetaRef.current)
+
+    if (tarjetaRef.current) {
+      console.log('textContent:', tarjetaRef.current.textContent)
+      console.log('innerHTML:', tarjetaRef.current.innerHTML)
+    }
+  }
 
   function probarClic() {
     const confirmacion = `Clic de prueba: ${artista}`
     console.info(confirmacion)
     setMensaje(confirmacion)
   }
-  /*
-  *Con valor: le dices a React «pon el contador en 5».
-  *Con función: le dices «suma 1 al número que lleve el contador».
-
-  */
-
-  function contarClics() {
-    setClics(clics+1)
-  }
 
   return (
-    <article className="concierto">
+    <article
+      ref={tarjetaRef}
+      className={destacada ? 'concierto concierto-destacado' : 'concierto'}
+      style={{ borderColor: destacada ? '#ffd166' : '#8e75b5' }}
+      data-artista={artista}
+      data-visible={mostrarDetalles}
+    >
       <h3>{artista}</h3>
-      <dl>
-        <div>
-          <dt>Género</dt>
-          <dd>{genero}</dd>
-        </div>
-        <div>
-          <dt>Horario</dt>
-          <dd><time dateTime={horario}>{horario}</time></dd>
-        </div>
-      </dl>
+
+      {mostrarDetalles && (
+        <dl>
+          <div>
+            <dt>Género</dt>
+            <dd>{genero}</dd>
+          </div>
+          <div>
+            <dt>Horario</dt>
+            <dd>{hora(inicio)} - {hora(fin)} ({duracion(concierto)} min)</dd>
+          </div>
+        </dl>
+      )}
 
       <button type="button" onClick={contarClics}>
         Conteo de clics
       </button>
-
-      <p>Has pulsado el boton {clics} veces</p>
+      <p>Has pulsado el botón {clics} veces</p>
 
       <button type="button" onClick={probarClic}>
         Probar clic
+      </button>
+
+      <button type="button" onClick={inspeccionarDOM}>
+        Inspeccionar DOM
+      </button>
+
+      <button type="button" onClick={() => setMostrarDetalles(!mostrarDetalles)}
+        aria-expanded={mostrarDetalles}>
+        {mostrarDetalles ? 'Ocultar detalles' : 'Mostrar detalles'}
+      </button>
+
+      <button type="button" onClick={() => setDestacada(!destacada)}
+        aria-pressed={destacada}>
+        {destacada ? 'Quitar destacado' : 'Destacar tarjeta'}
+      </button>
+
+      <button type="button" onClick={() => alAgregar(concierto)}>
+        Añadir
       </button>
 
       <p className="mensaje" role="status">{mensaje}</p>
