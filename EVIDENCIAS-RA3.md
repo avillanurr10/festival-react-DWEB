@@ -100,12 +100,4 @@ Estas comprobaciones son una guía para realizar las evidencias en el navegador.
 
 React organiza la interfaz alrededor de componentes, props y estado. En este proyecto, los botones cambian el estado y JSX determina qué se muestra. La lectura con `useRef` se utiliza para inspeccionar el DOM, no para sustituir el renderizado declarativo.
 
-## 10. Evidencias que faltan adjuntar
 
-- Captura de Elements con las ocho tarjetas.
-- Captura del mensaje de resultado vacío.
-- Captura de Console con `ref.current`, `event.currentTarget`, `textContent` e `innerHTML`.
-- Capturas de Elements antes y después de ocultar detalles y destacar la tarjeta.
-- Captura de Sources pausado en un manejador.
-- Captura de React Developer Tools mostrando props y estado.
-- Resultado de `npm run build` y de las pruebas automatizadas.
