@@ -76,28 +76,6 @@ En `ConciertoCard` hay dos estados que controlan la presentación:
 
 También cambian atributos según el estado: `data-visible`, `aria-expanded` y `aria-pressed`. Se pueden inspeccionar en DevTools > Elements después de pulsar los botones.
 
-## 8. Pruebas que se deben realizar en el navegador
 
-Estas comprobaciones son una guía para realizar las evidencias en el navegador. Añadir capturas propias después de ejecutarlas.
-
-| Prueba | Acción | Resultado esperado |
-|---|---|---|
-| Ocho tarjetas | Abrir el cartel sin filtros | Aparecen ocho elementos `article.concierto`. |
-| Resultado vacío | Buscar un artista que no exista, por ejemplo `ZZZ` | Aparece el mensaje de que no hay conciertos y no hay tarjetas. |
-| useRef y currentTarget | Pulsar «Inspeccionar DOM» | Console muestra el artículo en `ref.current` y el botón en `event.currentTarget`. |
-| textContent e innerHTML | Pulsar «Inspeccionar DOM» | Console muestra texto plano y marcado HTML respectivamente. |
-| Mostrar/ocultar | Pulsar «Ocultar detalles» y después «Mostrar detalles» | El `<dl>` desaparece y vuelve a aparecer en Elements. |
-| Clase y estilo | Pulsar «Destacar tarjeta» | Cambian `class` y `style` del artículo. |
-| Atributos | Alternar los botones | Cambian `data-visible`, `aria-expanded` y `aria-pressed`. |
-| Sources | Poner breakpoint dentro de `inspeccionarDOM` o `contarClics` | Al pulsar el botón, la ejecución se pausa y se puede inspeccionar `event` y las variables. |
-| React Developer Tools | Seleccionar `ConciertoCard` en Components | Se observan las props `concierto`, `alAgregar` y los hooks de estado. |
-
-## 9. React frente a DOM imperativo y jQuery
-
-- **React:** se describe el resultado con JSX y se actualiza el estado. React se encarga de reflejar los cambios en el DOM.
-- **DOM imperativo:** se seleccionan nodos con métodos como `document.querySelector` y se modifican directamente con propiedades o métodos. El programador indica paso a paso qué cambiar.
-- **jQuery:** es una biblioteca que facilita seleccionar elementos y modificar el DOM, por ejemplo con selectores y métodos como `.text()`, `.html()` o `.addClass()`.
-
-React organiza la interfaz alrededor de componentes, props y estado. En este proyecto, los botones cambian el estado y JSX determina qué se muestra. La lectura con `useRef` se utiliza para inspeccionar el DOM, no para sustituir el renderizado declarativo.
 
 
