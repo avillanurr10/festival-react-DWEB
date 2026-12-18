@@ -22,3 +22,23 @@ test('hora 1100', () => assert.equal(hora(1100), '18:20'))
 test('BRUMA indie', () => assert.equal(filtrarConciertos(conciertos, 'BRUMA', 'indie').length, 1))
 test('BRUMA rock', () => assert.equal(filtrarConciertos(conciertos, 'BRUMA', 'rock').length, 0))
 test('horarios contiguos compatibles', () => assert.equal(solapan({inicio: 0, fin: 10}, {inicio: 10, fin: 20}), false))
+
+test('1 y 3 añadidos, 2 sigue solapándose tras quitar 1', () => {
+  const [uno, dos, tres] = [1, 2, 3].map(porId)
+  let agenda = [uno]
+  assert.match(motivoRechazo(agenda, dos), /Bruma/)
+  assert.equal(motivoRechazo(agenda, tres), null)
+  agenda = [...agenda, tres]
+  assert.equal(minutosTotales(agenda), 90)
+  agenda = agenda.filter(c => c.id !== uno.id)
+  assert.match(motivoRechazo(agenda, dos), /Horizonte/)
+  assert.equal(minutosTotales(agenda), 45)
+  assert.equal(motivoRechazo([], dos), null)
+})
+
+test('dos conciertos contiguos se pueden añadir', () => {
+  const a = { id: 100, inicio: 120, fin: 150 }
+  const b = { id: 101, inicio: 150, fin: 180 }
+  assert.equal(motivoRechazo([a], b), null)
+  assert.equal(motivoRechazo([b], a), null)
+})

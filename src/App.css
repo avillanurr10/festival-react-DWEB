@@ -53,3 +53,18 @@ body { margin: 0; }
 .cartel input { padding: .625rem; margin: .25rem; border-radius: .4rem; }
 .mensaje { min-height: 1.5rem; margin: .75rem 0 0; }
 .resultado-vacio { padding: 1rem; border: 1px dashed #8e75b5; border-radius: .75rem; }
+
+.panel { background: #251d35; border: 1px solid #8e75b5; border-radius: 1rem; padding: 1.5rem; margin-block: 1.5rem; }
+.panel h2 { margin-top: 0; }
+.filtros, .perfil-form { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.perfil-form { display: grid; align-items: start; }
+.perfil-form > * { margin: 0; }
+.perfil-form input, .perfil-form select { box-sizing: border-box; width: 100%; padding: .65rem; border: 1px solid #8e75b5; border-radius: .4rem; font: inherit; color: #25113c; background: #fff; }
+.perfil-form button { justify-self: start; }
+.cartel :is(input, select):focus-visible { outline: 2px solid #ffd166; outline-offset: 3px; }
+.cartel button:disabled { background: #524761; color: #e2d9ed; cursor: not-allowed; }
+.motivo, .ayuda { color: #e2d9ed; font-size: .9rem; }
+.error { color: #ffc0c5; }
+.agenda-lista { list-style: none; padding: 0; }
+.agenda-lista li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: .8rem; border-top: 1px solid #66577c; }
+.perfil-confirmado { margin-top: 1rem; border-top: 1px solid #66577c; }

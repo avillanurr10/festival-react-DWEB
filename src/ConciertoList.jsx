@@ -1,6 +1,7 @@
 import ConciertoCard from './ConciertoCard.jsx'
+import { motivoRechazo } from './utils/agenda.js'
 
-export default function ConciertoList({ conciertos, alAgregar }) {
+export default function ConciertoList({ conciertos, agenda, alAgregar }) {
   if (conciertos.length === 0) {
     return (
       <p className="resultado-vacio" role="status">
@@ -16,8 +17,10 @@ export default function ConciertoList({ conciertos, alAgregar }) {
           key={concierto.id}
           concierto={concierto}
           alAgregar={alAgregar}
+          motivo={motivoRechazo(agenda, concierto)}
         />
       ))}
     </section>
   )
 }
+

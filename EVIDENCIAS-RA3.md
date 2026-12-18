@@ -76,6 +76,7 @@ En `ConciertoCard` hay dos estados que controlan la presentación:
 
 También cambian atributos según el estado: `data-visible`, `aria-expanded` y `aria-pressed`. Se pueden inspeccionar en DevTools > Elements después de pulsar los botones.
 
+## 8. Depuración
 
-
+Las capturas de Sources y React DevTools de la [Tarea 2](EVIDENCIAS-RA3-TAREA2.md#depuración) muestran la ejecución del manejador de App y el estado de los componentes.
 

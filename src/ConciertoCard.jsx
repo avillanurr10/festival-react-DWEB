@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { hora, duracion } from './utils/agenda.js'
 
-export default function ConciertoCard({ concierto, alAgregar }) {
+export default function ConciertoCard({ concierto, alAgregar, motivo }) {
   const { artista, genero, inicio, fin } = concierto
   const tarjetaRef = useRef(null)
   const [mensaje, setMensaje] = useState('')
@@ -10,7 +10,7 @@ export default function ConciertoCard({ concierto, alAgregar }) {
   const [destacada, setDestacada] = useState(false)
 
   function contarClics(event) {
-    setClics(clics + 1)
+    setClics(actual => actual + 1)
 
     // event.currentTarget es el botón que tiene asociado este manejador.
     console.log('event.currentTarget:', event.currentTarget)
@@ -79,11 +79,14 @@ export default function ConciertoCard({ concierto, alAgregar }) {
         {destacada ? 'Quitar destacado' : 'Destacar tarjeta'}
       </button>
 
-      <button type="button" onClick={() => alAgregar(concierto)}>
+      <button type="button" disabled={motivo != null} aria-describedby={motivo ? `motivo-${concierto.id}` : undefined}
+        onClick={() => alAgregar(concierto)}>
         Añadir
       </button>
 
+      {motivo && <p id={`motivo-${concierto.id}`} className="motivo">{motivo}</p>}
       <p className="mensaje" role="status">{mensaje}</p>
     </article>
   )
 }
+
